@@ -18,6 +18,8 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        brand:
+          "border-3 border-primary-border bg-primary font-bold lg:border-4 tracking-wide text-primary-foreground uppercase hover:bg-primary/90",
       },
       size: {
         default:
@@ -31,6 +33,8 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
+        // Medium below lg so it does not dominate small screens; full size from lg up.
+        xl: "h-auto rounded-lg px-6 py-2.5 text-base lg:rounded-[13px] lg:px-10 lg:py-4 lg:text-xl",
       },
     },
     defaultVariants: {
