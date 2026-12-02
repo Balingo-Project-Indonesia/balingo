@@ -20,6 +20,8 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         brand:
           "border-3 border-primary-border bg-primary font-bold lg:border-4 tracking-wide text-primary-foreground uppercase hover:bg-primary/90",
+        // Raised game-style button: an orange bottom edge plus a soft tinted drop.
+        cta: "bg-cta font-bold tracking-wide text-cta-foreground uppercase shadow-[0_4px_0_var(--cta-edge),0_7px_0_4px_var(--cta-shadow)] hover:brightness-105",
       },
       size: {
         default:
