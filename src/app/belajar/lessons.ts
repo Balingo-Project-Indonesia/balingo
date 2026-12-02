@@ -16,14 +16,14 @@ export type Lesson = {
 
 const NALA_AKSARA_KA: LessonIllustration = {
   src: "/assets/mascots/nala-aksara-ka.webp",
-  width: 982,
-  height: 656,
+  width: 533,
+  height: 622,
 };
 
 const NALA_AKSARA_ANGKA: LessonIllustration = {
   src: "/assets/mascots/nala-aksara-angka.webp",
-  width: 975,
-  height: 632,
+  width: 596,
+  height: 613,
 };
 
 // Lesson groups from the reference design. TODO(routes): /belajar/<slug> pages do not exist yet.

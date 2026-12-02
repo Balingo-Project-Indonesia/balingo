@@ -11,8 +11,9 @@ const TONE_CLASS: Record<LessonTone, string> = {
   sage: "bg-lesson-sage",
 };
 
-// From xl the illustration fills the card height on the right, as in the reference design.
-// Narrower cards have no room beside the text, so it sits above the content instead.
+// Illustrations are cropped tight to their artwork, so any of them can be centered.
+// From xl it is centered in the card's right half, as in the reference design;
+// narrower cards have no room beside the text, so it sits above the content instead.
 export function LessonCard({ lesson }: { lesson: Lesson }) {
   const { illustration } = lesson;
 
@@ -25,8 +26,8 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
         alt=""
         width={illustration.width}
         height={illustration.height}
-        sizes="(min-width: 1280px) 630px, (min-width: 640px) 340px, 270px"
-        className="pointer-events-none mx-auto h-44 w-auto sm:h-56 xl:absolute xl:top-0 xl:right-0 xl:mx-0 xl:h-full"
+        sizes="(min-width: 1280px) 400px, (min-width: 640px) 220px, 180px"
+        className="pointer-events-none mx-auto h-44 w-auto sm:h-56 xl:absolute xl:top-2 xl:right-0 xl:h-[calc(100%-1rem)] xl:w-[51.5%] xl:object-contain"
       />
       <div>
         <h2 className="text-2xl font-bold md:text-4xl">{lesson.title}</h2>
