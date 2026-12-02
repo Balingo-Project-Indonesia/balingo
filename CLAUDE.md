@@ -41,17 +41,22 @@ No database, auth, or test runner is set up yet. Do not assume one; propose it f
 ```
 src/
   app/
+    page.tsx                 composes sections; no section markup inline
     <route>/
-      _components/   components used only by this feature or tab
+      _components/           components used only by this feature or tab
       page.tsx
-  components/        components used across many pages
-  components/ui/     shadcn components
-  lib/               utilities and shared logic
+  components/
+    layout/                  page chrome: navbar.tsx, footer.tsx
+    sections/                page sections: hero-section.tsx, cta-section.tsx, ...
+    ui/                      shadcn components
+    logo.tsx, ...            small shared components
+  lib/                       utilities and shared logic
 ```
 
-- A component used by only one feature, page, or tab goes in a `_components/` folder next to that route. The underscore makes it a Next.js private folder, so it never becomes a route.
-- A component used on many pages goes in `src/components/`.
-- Start in `_components/`. Move a component to `src/components/` once a second feature needs it.
+- Navbar and footer go in `src/components/layout/`.
+- Sections of the home page (`/`) go in `src/components/sections/`, one file per section, named `<purpose>-section.tsx` (for example `benefits-section.tsx`).
+- For other routes, a component used by only one feature, page, or tab goes in a `_components/` folder next to that route. The underscore makes it a Next.js private folder, so it never becomes a route. Move it to `src/components/` once a second feature needs it.
+- File names are kebab-case and describe the purpose (`motivation-section.tsx`, not `section2.tsx`). Components use named exports in PascalCase matching the file name.
 - Import with the `@/` alias.
 
 ## Next.js
