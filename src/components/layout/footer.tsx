@@ -27,9 +27,9 @@ const FOOTER_NAV: { title: string; links: FooterLink[] }[] = [
 
 // TODO(content): replace "#" with Balingo's real social media URLs.
 const SOCIAL_LINKS: { label: string; href: string; icon: string }[] = [
-  { label: "Balingo di Facebook", href: "#", icon: "/icons/facebook.svg" },
-  { label: "Balingo di Instagram", href: "#", icon: "/icons/instagram.svg" },
-  { label: "Balingo di LinkedIn", href: "#", icon: "/icons/linkedin.svg" },
+  { label: "Balingo di Facebook", href: "#", icon: "/assets/icons/facebook.svg" },
+  { label: "Balingo di Instagram", href: "#", icon: "/assets/icons/instagram.svg" },
+  { label: "Balingo di LinkedIn", href: "#", icon: "/assets/icons/linkedin.svg" },
 ];
 
 const linkFocus =
