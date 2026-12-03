@@ -1,29 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { FOOTER_NAV } from "@/components/layout/footer-links";
 import { Logo } from "@/components/logo";
-
-type FooterLink = { label: string; href: string };
-
-const FOOTER_NAV: { title: string; links: FooterLink[] }[] = [
-  {
-    title: "Tentang Kami",
-    links: [
-      { label: "Misi Kami", href: "/misi" },
-      { label: "Fitur-fitur", href: "/fitur" },
-      { label: "Kurikulum", href: "/kurikulum" },
-    ],
-  },
-  {
-    title: "Dukungan",
-    links: [
-      { label: "Pusat Bantuan", href: "/bantuan" },
-      { label: "Komunitas", href: "/komunitas" },
-      { label: "Hubungi Kami", href: "/kontak" },
-      { label: "Kebijakan Privasi", href: "/privasi" },
-    ],
-  },
-];
 
 // TODO(content): replace "#" with Balingo's real social media URLs.
 const SOCIAL_LINKS: { label: string; href: string; icon: string }[] = [
