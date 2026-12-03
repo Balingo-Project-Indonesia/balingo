@@ -12,6 +12,7 @@ export type Lesson = {
   description: string;
   tone: LessonTone;
   illustration: LessonIllustration;
+  levelCount: number;
 };
 
 const NALA_AKSARA_KA: LessonIllustration = {
@@ -26,8 +27,9 @@ const NALA_AKSARA_ANGKA: LessonIllustration = {
   height: 613,
 };
 
-// Lesson groups from the reference design. TODO(routes): /belajar/<slug> pages do not exist yet.
+// Lesson groups from the reference design; each opens its level map at /belajar/<slug>.
 // TODO(content-review): descriptions were drafted without a Balinese language reviewer.
+// TODO(content): levelCount mirrors the 9 levels in the design until real lesson content exists.
 export const LESSONS: Lesson[] = [
   {
     slug: "aksara-wianjana",
@@ -35,6 +37,7 @@ export const LESSONS: Lesson[] = [
     description: "Kenali huruf konsonan aksara Bali dan cara membacanya.",
     tone: "neutral",
     illustration: NALA_AKSARA_KA,
+    levelCount: 9,
   },
   {
     slug: "pengangge-suara",
@@ -42,6 +45,7 @@ export const LESSONS: Lesson[] = [
     description: "Pelajari tanda vokal yang mengubah bunyi sebuah aksara.",
     tone: "sand",
     illustration: NALA_AKSARA_KA,
+    levelCount: 9,
   },
   {
     slug: "angka",
@@ -49,5 +53,10 @@ export const LESSONS: Lesson[] = [
     description: "Kenali lambang angka Bali dari 0 sampai 9.",
     tone: "sage",
     illustration: NALA_AKSARA_ANGKA,
+    levelCount: 9,
   },
 ];
+
+export function getLesson(slug: string): Lesson | undefined {
+  return LESSONS.find((lesson) => lesson.slug === slug);
+}
