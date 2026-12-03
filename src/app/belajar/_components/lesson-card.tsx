@@ -38,7 +38,8 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
         variant="cta"
         className="h-14 w-full rounded-xl text-lg sm:w-77 md:h-16 md:text-xl"
       >
-        <Link href={`/belajar/${lesson.slug}`}>
+        {/* Prefetching this link's params lets the level path arrive with the shell instead of after the click. */}
+        <Link href={`/belajar/${lesson.slug}`} prefetch={true}>
           Mulai<span className="sr-only"> pelajaran {lesson.title}</span>
         </Link>
       </Button>
