@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Balingo — Cara gratis, seru, dan mudah untuk belajar aksara Bali!",
+  title: "Balingo: Cara gratis, seru, dan mudah untuk belajar aksara Bali!",
   description:
     "Platform untuk belajar aksara Bali secara komprehensif dengan perpaduan budaya dan edukasi yang modern.",
 };
