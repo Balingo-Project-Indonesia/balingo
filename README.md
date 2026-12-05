@@ -1,4 +1,4 @@
-<p>
+<p align="center">
   <img src="./public/assets/landing/logo-green.svg" alt="Balingo" width="180" />
 </p>
 
