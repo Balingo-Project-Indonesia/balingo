@@ -25,15 +25,15 @@ const SUPPORT_ITEMS = [
  */
 export function Footer() {
   return (
-    <footer id="dukungan" className="relative z-10 -mt-px bg-[#596A5F] text-white">
-      <div className="mx-auto max-w-[1152px] px-5 pt-10 pb-8 sm:px-8 sm:pt-12 lg:px-6 lg:pt-14 lg:pb-10">
+    <footer id="dukungan" className="relative z-10 -mt-px bg-balingo-sage text-white">
+      <div className="mx-auto max-w-288 px-5 pt-10 pb-8 sm:px-8 sm:pt-12 lg:px-6 lg:pt-14 lg:pb-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
           {/* Brand & Social */}
           <div className="md:col-span-5 lg:col-span-6">
             <Link
               href="/"
               aria-label="Beranda Balingo"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#596A5F]"
+              className="inline-flex min-h-11 min-w-11 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-balingo-sage"
             >
               <Image
                 src={LANDING_ASSETS.logoWhite}
@@ -79,7 +79,7 @@ export function Footer() {
             className="grid grid-cols-2 gap-8 md:col-span-7 md:justify-items-end lg:col-span-6"
           >
             <div>
-              <h3 className="mb-3 text-[17px] font-bold text-[#211F1F]">
+              <h3 className="mb-3 text-[17px] font-bold text-balingo-footer-heading">
                 Tentang Kami
               </h3>
               <ul className="space-y-1">
@@ -87,7 +87,7 @@ export function Footer() {
                   <li key={item.label} className="-my-1.5">
                     <a
                       href={item.href}
-                      className="inline-flex min-h-[44px] items-center text-[15px] text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:text-[17px]"
+                      className="inline-flex min-h-11 items-center text-[15px] text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:text-[17px]"
                     >
                       {item.label}
                     </a>
@@ -97,7 +97,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="mb-3 text-[17px] font-bold text-[#211F1F]">
+              <h3 className="mb-3 text-[17px] font-bold text-balingo-footer-heading">
                 Dukungan
               </h3>
               {/* TODO: Ubah menjadi <Link> setelah halaman Pusat Bantuan, Komunitas, Hubungi Kami, dan Kebijakan Privasi dibuat */}

@@ -9,10 +9,10 @@ import { cn } from "@/lib/utils";
  */
 export function HeroSection() {
   return (
-    <section id="hero" className="border-b border-[#AFA9A9]">
-      <div className="mx-auto grid max-w-[1152px] grid-cols-1 items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:min-h-[680px] lg:grid-cols-12 lg:gap-10 lg:px-6 lg:py-20">
+    <section id="hero" className="border-b border-balingo-divider">
+      <div className="mx-auto grid max-w-288 grid-cols-1 items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:min-h-170 lg:grid-cols-12 lg:gap-10 lg:px-6 lg:py-20">
         <div className="flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left">
-          <h1 className="max-w-[460px] text-[30px] font-bold leading-[1.2] tracking-tight text-[#353B45] sm:text-[38px] lg:text-[45px]">
+          <h1 className="max-w-115 text-[30px] font-bold leading-[1.2] tracking-tight text-balingo-ink sm:text-[38px] lg:text-[45px]">
             Cara gratis, seru, dan mudah untuk belajar aksara Bali!
           </h1>
           <Link
@@ -34,7 +34,7 @@ export function HeroSection() {
             height={570}
             priority
             fetchPriority="high"
-            className="h-auto w-[240px] object-contain sm:w-[340px] lg:w-[480px] xl:w-[540px]"
+            className="h-auto w-60 object-contain sm:w-85 lg:w-120 xl:w-135"
           />
         </div>
       </div>

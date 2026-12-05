@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
 export function BottomCtaSection() {
   return (
     <section id="mulai-belajar" className="pt-14 sm:pt-20 lg:pt-28">
-      <div className="relative z-20 mx-auto flex max-w-[900px] flex-col items-center px-5 text-center sm:px-8">
-        <h2 className="text-[32px] font-bold leading-[1.14] text-[#609E39] sm:text-[46px] lg:text-[65px]">
+      <div className="relative z-20 mx-auto flex max-w-225 flex-col items-center px-5 text-center sm:px-8">
+        <h2 className="text-[32px] font-bold leading-[1.14] text-balingo-green sm:text-[46px] lg:text-[65px]">
           belajar aksara Bali <br className="hidden sm:inline" />
           kapan saja, di mana saja
         </h2>
@@ -27,8 +27,8 @@ export function BottomCtaSection() {
         </Link>
       </div>
 
-      <div className="relative mt-2 sm:-mt-6 lg:-mt-[340px] xl:-mt-[400px]">
-        <div className="pointer-events-none relative z-10 mx-auto aspect-[100/77] w-full max-w-[420px] select-none overflow-hidden sm:max-w-[680px] lg:max-w-[1080px] xl:max-w-[1260px]">
+      <div className="relative mt-2 sm:-mt-6 lg:-mt-85 xl:-mt-100">
+        <div className="pointer-events-none relative z-10 mx-auto aspect-[100/77] w-full max-w-[420px] select-none overflow-hidden sm:max-w-170 lg:max-w-270 xl:max-w-[1260px]">
           <Image
             src={LANDING_ASSETS.openBook}
             alt="Buku terbuka dengan aksara Bali yang melayang"

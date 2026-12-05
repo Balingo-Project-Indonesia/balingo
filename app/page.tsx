@@ -8,7 +8,7 @@ import { TopNavbar } from "@/components/layout/top-navbar";
 
 export default function LandingPage() {
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-white text-[#353B45]">
+    <div className="relative min-h-screen overflow-x-clip bg-white text-balingo-ink">
       <div className="relative">
         <WatermarkBackground />
         <TopNavbar />
