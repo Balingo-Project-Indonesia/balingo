@@ -13,7 +13,7 @@ export function HeroSection() {
             Cara gratis, seru, dan mudah untuk belajar aksara Bali!
           </h1>
           <Button asChild variant="brand" size="xl" className="mt-10 lg:mt-21">
-            <Link href="/belajar">Mulai belajar</Link>
+            <Link href="/login">Mulai belajar</Link>
           </Button>
         </div>
         <RiveAnimation
