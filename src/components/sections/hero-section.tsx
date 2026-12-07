@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { RiveAnimation } from "@/components/rive-animation";
 import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
@@ -15,13 +16,20 @@ export function HeroSection() {
             <Link href="/belajar">Mulai belajar</Link>
           </Button>
         </div>
-        <Image
-          src="/assets/mascots/balingo-nala.webp"
-          alt="Nala, maskot kura-kura Balingo, tersenyum"
-          width={570}
-          height={570}
-          preload
-          className="mx-auto w-full max-w-80 sm:max-w-md lg:mr-0 lg:max-w-[570px]"
+        <RiveAnimation
+          src="/assets/animations/nala-hero.riv"
+          stateMachine="Nala1"
+          label="Nala, maskot kura-kura Balingo, tersenyum"
+          className="mx-auto aspect-square w-full max-w-80 sm:max-w-md lg:mr-0 lg:max-w-[570px]"
+          fallback={
+            <Image
+              src="/assets/mascots/balingo-nala.webp"
+              alt="Nala, maskot kura-kura Balingo, tersenyum"
+              width={570}
+              height={570}
+              className="mx-auto w-full max-w-80 sm:max-w-md lg:mr-0 lg:max-w-[570px]"
+            />
+          }
         />
       </div>
     </section>

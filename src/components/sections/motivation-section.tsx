@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { RiveAnimation } from "@/components/rive-animation";
+
 export function MotivationSection() {
   return (
     <section className="mx-auto grid w-full max-w-300 items-center gap-6 px-6 pt-16 lg:grid-cols-[29.5rem_minmax(0,1fr)] lg:gap-0 lg:pt-6">
@@ -14,12 +16,20 @@ export function MotivationSection() {
         </p>
       </div>
       {/* In the reference the illustration tucks 100px under the text column and bleeds 123px past the container. */}
-      <Image
-        src="/assets/mascots/balingo-nala-reading.webp"
-        alt="Nala membaca buku sambil aksara Bali beterbangan di sekitarnya"
-        width={903}
-        height={903}
-        className="mx-auto w-full max-w-xl lg:-ml-25 lg:w-[calc(100%+223px)] lg:max-w-[903px]"
+      <RiveAnimation
+        src="/assets/animations/nala-reading.riv"
+        stateMachine="landing2SM"
+        label="Nala membaca buku sambil aksara Bali beterbangan di sekitarnya"
+        className="mx-auto aspect-square w-full max-w-xl lg:-ml-25 lg:w-[calc(100%+223px)] lg:max-w-[903px]"
+        fallback={
+          <Image
+            src="/assets/mascots/balingo-nala-reading.webp"
+            alt="Nala membaca buku sambil aksara Bali beterbangan di sekitarnya"
+            width={903}
+            height={903}
+            className="mx-auto w-full max-w-xl lg:-ml-25 lg:w-[calc(100%+223px)] lg:max-w-[903px]"
+          />
+        }
       />
     </section>
   );
