@@ -42,6 +42,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local docs & agent rules (do not push to GitHub)
+# design references (local only)
+/public/ref/
+
+# local docs (do not push to GitHub)
 /doc/
-AGENTS.md
