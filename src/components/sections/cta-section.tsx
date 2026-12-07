@@ -22,7 +22,7 @@ export function CtaSection() {
           size="xl"
           className="mt-8 lg:w-full lg:max-w-[489px] lg:rounded-2xl lg:py-5 lg:text-[1.75rem]"
         >
-          <Link href="/belajar">Mulai belajar</Link>
+          <Link href="/login">Mulai belajar</Link>
         </Button>
       </div>
 
