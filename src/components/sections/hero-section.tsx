@@ -20,7 +20,7 @@ export function HeroSection() {
           src="/assets/animations/nala-hero.riv"
           stateMachine="Nala1"
           label="Nala, maskot kura-kura Balingo, tersenyum"
-          className="mx-auto aspect-square w-full max-w-80 sm:max-w-md lg:mr-0 lg:max-w-[570px]"
+          className="mx-auto aspect-524/517 w-full max-w-80 sm:max-w-md lg:mr-0 lg:max-w-[570px]"
           fallback={
             <Image
               src="/assets/mascots/balingo-nala.webp"

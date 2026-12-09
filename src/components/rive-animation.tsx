@@ -1,6 +1,7 @@
 "use client";
 
 import { useRive } from "@rive-app/react-canvas";
+import { cn } from "cn";
 import { type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -20,22 +21,35 @@ function getServerSnapshot() {
   return false;
 }
 
+type Size = { width: number; height: number };
+type Rect = Size & { x: number; y: number };
+
+// Shows only `view` of the artboard, in artboard units, the way an SVG viewBox does.
+// It lets an artboard with extra margins fill a box of a different shape without editing the file.
+export type RiveCrop = { artboard: Size; view: Rect };
+
 type RiveAnimationProps = {
   src: string;
   stateMachine: string;
-  label: string;
+  // Leave out for decorative animations; they are then hidden from assistive technology.
+  label?: string;
   className?: string;
+  crop?: RiveCrop;
   // Shown if the file or the Rive runtime fails to load, so the spot is never left empty.
   fallback?: ReactNode;
 };
 
-export function RiveAnimation({ src, stateMachine, label, className, fallback }: RiveAnimationProps) {
+function percent(value: number, total: number) {
+  return `${(value / total) * 100}%`;
+}
+
+export function RiveAnimation({ src, stateMachine, label, className, crop, fallback }: RiveAnimationProps) {
   const prefersReducedMotion = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [failed, setFailed] = useState(false);
   const { rive, RiveComponent } = useRive({
     src,
     stateMachine,
-    // With autoplay off, Rive still draws the first frame, so reduced motion shows a still Nala.
+    // With autoplay off, Rive still draws the first frame, so reduced motion shows a still frame.
     autoplay: !prefersReducedMotion,
     onLoadError: () => setFailed(true),
   });
@@ -52,5 +66,26 @@ export function RiveAnimation({ src, stateMachine, label, className, fallback }:
 
   if (failed && fallback) return fallback;
 
-  return <RiveComponent role="img" aria-label={label} className={className} />;
+  const a11yProps = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
+
+  if (!crop) return <RiveComponent {...a11yProps} className={className} />;
+
+  const { artboard, view } = crop;
+  return (
+    <div
+      className={cn("relative overflow-hidden", className)}
+      style={{ aspectRatio: `${view.width} / ${view.height}` }}
+    >
+      <RiveComponent
+        {...a11yProps}
+        style={{
+          position: "absolute",
+          left: percent(-view.x, view.width),
+          top: percent(-view.y, view.height),
+          width: percent(artboard.width, view.width),
+          height: percent(artboard.height, view.height),
+        }}
+      />
+    </div>
+  );
 }
