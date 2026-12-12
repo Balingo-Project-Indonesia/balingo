@@ -1,0 +1,68 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+
+import { getMateri, LESSON_SLUGS_WITH_MATERI } from "@/app/belajar/aksara";
+import { getLesson } from "@/app/belajar/lessons";
+
+import { AksaraCard } from "./_components/aksara-card";
+import { BackLink } from "./_components/back-link";
+
+type MateriParams = PageProps<"/belajar/[pelajaran]/materi">["params"];
+
+// The widest grid has four columns.
+const FIRST_ROW_SIZE = 4;
+
+export function generateStaticParams() {
+  return LESSON_SLUGS_WITH_MATERI.map((pelajaran) => ({ pelajaran }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/belajar/[pelajaran]/materi">): Promise<Metadata> {
+  const { pelajaran } = await params;
+  const lesson = getLesson(pelajaran);
+
+  return { title: `${lesson ? `Materi ${lesson.title}` : "Materi tidak ditemukan"} | Balingo` };
+}
+
+// Same split as the level map: only the lesson-specific part waits for params.
+export default function MateriPage({ params }: PageProps<"/belajar/[pelajaran]/materi">) {
+  return (
+    <div className="px-4 pt-6 pb-16 md:px-6 md:pt-14.5 xl:pr-12 xl:pl-12">
+      {/* Needs no params, so it renders in the static shell. */}
+      <BackLink />
+      <Suspense fallback={<MateriFallback />}>
+        <LessonMateri params={params} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function LessonMateri({ params }: { params: MateriParams }) {
+  const { pelajaran } = await params;
+  const lesson = getLesson(pelajaran);
+  const materi = getMateri(pelajaran);
+  if (!lesson || !materi) notFound();
+
+  return (
+    <>
+      <h1 className="sr-only">Materi {lesson.title}</h1>
+      <ul className="mt-8 grid max-w-235 grid-cols-3 gap-3 sm:gap-5 md:mt-12 lg:grid-cols-4 xl:gap-9">
+        {materi.map((aksara, index) => (
+          <li key={aksara.id}>
+            <AksaraCard aksara={aksara} lessonSlug={lesson.slug} eager={index < FIRST_ROW_SIZE} />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function MateriFallback() {
+  return (
+    <p role="status" className="min-h-[60svh]">
+      <span className="sr-only">Memuat materi…</span>
+    </p>
+  );
+}

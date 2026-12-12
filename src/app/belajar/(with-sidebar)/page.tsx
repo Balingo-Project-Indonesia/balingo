@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
+import { LESSONS } from "@/app/belajar/lessons";
+
 import { LessonCard } from "./_components/lesson-card";
-import { LESSONS } from "./lessons";
 
 export const metadata: Metadata = {
   title: "Belajar | Balingo",

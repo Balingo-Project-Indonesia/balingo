@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { getLevelStatuses, type LearnerProgress, SAMPLE_PROGRESS } from "../learner-progress";
-import { getLesson, LESSONS } from "../lessons";
+import { getLevelStatuses, type LearnerProgress, SAMPLE_PROGRESS } from "@/app/belajar/learner-progress";
+import { getLesson, LESSONS } from "@/app/belajar/lessons";
+
 import { BackLink } from "./_components/back-link";
 import { LearnerStats } from "./_components/learner-stats";
 import { LevelPath } from "./_components/level-path";

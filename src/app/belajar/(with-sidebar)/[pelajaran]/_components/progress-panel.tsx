@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import type { LearnerProgress } from "@/app/belajar/learner-progress";
 import { FOOTER_NAV } from "@/components/layout/footer-links";
 import { Progress } from "@/components/ui/progress";
 
-import type { LearnerProgress } from "../../learner-progress";
 import { LearnerStats } from "./learner-stats";
 
 const CARD_CLASS = "rounded-3xl bg-card px-7 pt-6 pb-7 shadow-[1px_2px_0_var(--card-edge)]";

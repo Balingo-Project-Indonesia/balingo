@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import type { LearnerProgress } from "../../learner-progress";
+import type { LearnerProgress } from "@/app/belajar/learner-progress";
 
 type Stat = {
   label: string;
