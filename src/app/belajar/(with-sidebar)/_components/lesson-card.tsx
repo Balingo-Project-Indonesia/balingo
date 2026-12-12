@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { getMateri } from "@/app/belajar/aksara";
 import type { Lesson, LessonTone } from "@/app/belajar/lessons";
 import { Button } from "@/components/ui/button";
 
@@ -15,6 +16,8 @@ const TONE_CLASS: Record<LessonTone, string> = {
 // narrower cards have no room beside the text, so it sits above the content instead.
 export function LessonCard({ lesson }: { lesson: Lesson }) {
   const { illustration } = lesson;
+  // Lessons with study material open it first; the others go straight to their level path.
+  const startHref = getMateri(lesson.slug) ? `/belajar/${lesson.slug}/materi` : `/belajar/${lesson.slug}`;
 
   return (
     <article
@@ -37,8 +40,8 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
         variant="cta"
         className="h-14 w-full rounded-xl text-lg sm:w-77 md:h-16 md:text-xl"
       >
-        {/* Prefetching this link's params lets the level path arrive with the shell instead of after the click. */}
-        <Link href={`/belajar/${lesson.slug}`} prefetch={true}>
+        {/* Prefetching this link's params lets the next page arrive with the shell instead of after the click. */}
+        <Link href={startHref} prefetch={true}>
           Mulai<span className="sr-only"> pelajaran {lesson.title}</span>
         </Link>
       </Button>
