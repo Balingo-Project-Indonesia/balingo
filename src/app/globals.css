@@ -26,6 +26,13 @@
   --color-stat-heart: var(--stat-heart);
   --color-streak-tile: var(--streak-tile);
   --color-card-edge: var(--card-edge);
+  --color-aksara-tile: var(--aksara-tile);
+  --color-step-button: var(--step-button);
+  --color-step-button-edge: var(--step-button-edge);
+  --color-step-button-foreground: var(--step-button-foreground);
+  --color-sound-button: var(--sound-button);
+  --color-sound-button-edge: var(--sound-button-edge);
+  --color-sound-button-foreground: var(--sound-button-foreground);
   --color-sidebar-active-border: var(--sidebar-active-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -118,6 +125,14 @@
   --stat-heart: #d65a00;
   --streak-tile: #fff9ed;
   --card-edge: #c8c7c2;
+  --aksara-tile: #ecd960;
+  /* Flashcard buttons sampled from the reference; icon colors are darkened to reach 3:1. */
+  --step-button: #f0c020;
+  --step-button-edge: #c9a10a;
+  --step-button-foreground: #7a5c00;
+  --sound-button: #6cbf5c;
+  --sound-button-edge: #1f8a1f;
+  --sound-button-foreground: #0b5d0b;
 }
 
 .dark {
@@ -152,6 +167,18 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* White sticker outline around glyph images and text. Four stacked hard shadows dilate
+   the alpha shape, which a single drop-shadow or text-stroke cannot do for images. */
+@utility sticker-outline {
+  --sticker-width: 2px;
+  filter: drop-shadow(var(--sticker-width) 0 0 white) drop-shadow(calc(var(--sticker-width) * -1) 0 0 white)
+    drop-shadow(0 var(--sticker-width) 0 white) drop-shadow(0 calc(var(--sticker-width) * -1) 0 white);
+
+  @variant md {
+    --sticker-width: 3px;
+  }
 }
 
 @layer base {
