@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import type { LevelStatus } from "../../learner-progress";
+import type { LevelStatus } from "@/app/belajar/learner-progress";
 
 const LEVEL_ICONS: Record<LevelStatus, { src: string; width: number; height: number }> = {
   selesai: { src: "/assets/icons/level-selesai-icon.webp", width: 285, height: 294 },

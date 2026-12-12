@@ -1,4 +1,5 @@
-import type { LevelStatus } from "../../learner-progress";
+import type { LevelStatus } from "@/app/belajar/learner-progress";
+
 import { LevelNode } from "./level-node";
 
 type Point = { x: number; y: number };

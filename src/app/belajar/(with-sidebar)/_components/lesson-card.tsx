@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import type { Lesson, LessonTone } from "@/app/belajar/lessons";
 import { Button } from "@/components/ui/button";
-
-import type { Lesson, LessonTone } from "../lessons";
 
 const TONE_CLASS: Record<LessonTone, string> = {
   neutral: "bg-lesson-neutral",
