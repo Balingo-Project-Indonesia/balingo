@@ -1,3 +1,5 @@
+"use client";
+
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 
@@ -10,15 +12,19 @@ const COPY: Record<Direction, { target: string; none: string }> = {
   next: { target: "Aksara berikutnya", none: "Tidak ada aksara berikutnya" },
 };
 
-const SHAPE_CLASS = "flex size-14 items-center justify-center rounded-full md:size-32";
+// Sized against the card's container width, so the coins shrink with the card on short screens.
+const SHAPE_CLASS =
+  "flex size-[max(2.75rem,19cqw)] items-center justify-center rounded-full focus-visible:ring-4 focus-visible:ring-foreground focus-visible:outline-none";
 const ENABLED_CLASS =
-  "bg-step-button text-step-button-foreground shadow-[0_4px_0_var(--step-button-edge)] md:shadow-[0_8px_0_var(--step-button-edge)]";
+  "bg-step-button text-step-button-foreground shadow-[0_1.2cqw_0_var(--step-button-edge)] transition hover:brightness-105 motion-safe:active:translate-y-1";
 // Solid grey instead of a faded yellow, so the card edge does not show through it.
-const DISABLED_CLASS =
-  "bg-muted text-muted-foreground shadow-[0_4px_0_var(--card-edge)] md:shadow-[0_8px_0_var(--card-edge)]";
+const DISABLED_CLASS = "cursor-default bg-muted text-muted-foreground shadow-[0_1.2cqw_0_var(--card-edge)]";
 
-// Round coin buttons on the flashcard's edges. At either end of the list the missing
-// direction is a disabled button rather than a link that wraps around.
+// Each letter is its own page, so stepping mounts a new button and the focused one is gone.
+// The direction just used is remembered across that client navigation, and the new page's
+// button for the same direction takes focus back.
+let pendingFocus: Direction | null = null;
+
 export function StepButton({
   direction,
   target,
@@ -29,11 +35,26 @@ export function StepButton({
   lessonSlug: string;
 }) {
   const Icon = direction === "previous" ? ChevronLeft : ChevronRight;
-  const icon = <Icon aria-hidden="true" strokeWidth={3.5} className="size-8 md:size-18" />;
+  const icon = <Icon aria-hidden="true" strokeWidth={3.5} className="size-1/2" />;
+
+  function restoreFocus(node: HTMLElement | null) {
+    if (node && pendingFocus === direction) {
+      pendingFocus = null;
+      node.focus();
+    }
+  }
 
   if (!target) {
+    // aria-disabled instead of disabled keeps it focusable, so focus restored here
+    // at the first or last letter is not dropped.
     return (
-      <button type="button" disabled aria-label={COPY[direction].none} className={`${SHAPE_CLASS} ${DISABLED_CLASS}`}>
+      <button
+        ref={restoreFocus}
+        type="button"
+        aria-disabled="true"
+        aria-label={COPY[direction].none}
+        className={`${SHAPE_CLASS} ${DISABLED_CLASS}`}
+      >
         {icon}
       </button>
     );
@@ -41,9 +62,13 @@ export function StepButton({
 
   return (
     <Link
+      ref={restoreFocus}
       href={`/belajar/${lessonSlug}/materi/${target.id}`}
       aria-label={`${COPY[direction].target}: ${target.latin}`}
-      className={`${SHAPE_CLASS} ${ENABLED_CLASS} transition hover:brightness-105 focus-visible:ring-4 focus-visible:ring-ring/60 focus-visible:outline-none motion-safe:active:translate-y-1`}
+      onClick={() => {
+        pendingFocus = direction;
+      }}
+      className={`${SHAPE_CLASS} ${ENABLED_CLASS}`}
     >
       {icon}
     </Link>
