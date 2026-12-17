@@ -1,8 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 
+import { ContentLoginButton } from "@/components/login-handoff";
 import { type RiveCrop, RiveAnimation } from "@/components/rive-animation";
-import { Button } from "@/components/ui/button";
 
 // Shapes and offsets come from the reference design, measured on a 1452 × 1083 stage.
 const WAVE_PATH =
@@ -24,14 +23,11 @@ export function CtaSection() {
           <span className="sm:block">Belajar aksara Bali</span>{" "}
           <span className="sm:block">kapan saja, di mana saja</span>
         </h2>
-        <Button
-          asChild
-          variant="brand"
-          size="xl"
-          className="mt-8 lg:w-full lg:max-w-[489px] lg:rounded-2xl lg:py-5 lg:text-[1.75rem]"
-        >
-          <Link href="/login">Mulai belajar</Link>
-        </Button>
+        <ContentLoginButton
+          placement="cta"
+          className="mt-8 lg:w-full lg:max-w-[489px]"
+          buttonClassName="lg:rounded-2xl lg:py-5 lg:text-[1.75rem]"
+        />
       </div>
 
       <div

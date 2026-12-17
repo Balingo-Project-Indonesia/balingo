@@ -1,8 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 
+import { ContentLoginButton } from "@/components/login-handoff";
 import { RiveAnimation } from "@/components/rive-animation";
-import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
   return (
@@ -12,9 +11,7 @@ export function HeroSection() {
           <h1 className="max-w-[26rem] text-3xl leading-[1.2] font-bold sm:text-4xl lg:text-[2.75rem]">
             Cara gratis, seru, dan mudah untuk belajar aksara Bali!
           </h1>
-          <Button asChild variant="brand" size="xl" className="mt-10 lg:mt-21">
-            <Link href="/login">Mulai belajar</Link>
-          </Button>
+          <ContentLoginButton placement="hero" className="mt-10 lg:mt-21" />
         </div>
         <RiveAnimation
           src="/assets/animations/nala-hero.riv"
