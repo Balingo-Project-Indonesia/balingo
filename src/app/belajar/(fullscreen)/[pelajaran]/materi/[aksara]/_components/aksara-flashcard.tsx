@@ -23,9 +23,11 @@ export function AksaraFlashcard({
   const { image } = aksara;
 
   return (
-    // The svh cap keeps the whole card in view on short laptop screens.
-    <div className="relative aspect-square w-full max-w-[min(41.75rem,68svh)] min-w-60">
-      <div className="flex size-full flex-col items-center justify-center gap-2 rounded-[2rem] bg-aksara-tile shadow-[0_10px_0_var(--card-edge)] md:gap-4 md:rounded-[3rem] md:shadow-[0_16px_0_var(--card-edge)]">
+    // The svh cap keeps the whole card in view on short screens (laptops, phones in landscape).
+    // Everything inside is sized in cqw against this container, so the contents shrink with the
+    // card instead of jumping at width breakpoints. Proportions are from the 668px reference card.
+    <div className="@container relative aspect-square w-full max-w-[min(41.75rem,68svh)]">
+      <div className="flex size-full flex-col items-center justify-center gap-[2.4cqw] rounded-[7cqw] bg-aksara-tile shadow-[0_2.4cqw_0_var(--card-edge)]">
         <Image
           src={image.src}
           alt=""
@@ -36,10 +38,10 @@ export function AksaraFlashcard({
           className="sticker-outline h-auto md:[--sticker-width:4px]"
           style={{ width: `${(image.width / GLYPH_SCALE_PX) * 100}%` }}
         />
-        <p className="sticker-outline text-4xl leading-none font-black text-foreground md:text-6xl md:[--sticker-width:4px]">
+        <p className="sticker-outline text-[10cqw] leading-none font-black text-foreground md:[--sticker-width:4px]">
           {aksara.latin}
         </p>
-        <div className="mt-2 md:mt-4">
+        <div className="mt-[2.4cqw]">
           <SoundButton latin={aksara.latin} />
         </div>
       </div>
