@@ -27,6 +27,10 @@
   --color-streak-tile: var(--streak-tile);
   --color-card-edge: var(--card-edge);
   --color-aksara-tile: var(--aksara-tile);
+  --color-aksara-tile-locked: var(--aksara-tile-locked);
+  --color-quiz-track: var(--quiz-track);
+  --color-quiz-wrong: var(--quiz-wrong);
+  --color-quiz-panel-foreground: var(--quiz-panel-foreground);
   --color-step-button: var(--step-button);
   --color-step-button-edge: var(--step-button-edge);
   --color-step-button-foreground: var(--step-button-foreground);
@@ -125,7 +129,14 @@
   --stat-heart: #d65a00;
   --streak-tile: #fff9ed;
   --card-edge: #c8c7c2;
-  --aksara-tile: #ecd960;
+  /* Aksara tiles sampled from the materi reference; foreground text on the grey reaches about 5.6:1. */
+  --aksara-tile: #ffcc00;
+  --aksara-tile-locked: #b6b6b6;
+  /* Quiz colors sampled from the soal references; the correct answer panel uses --brand. White bold text
+     reaches 3:1 on both panels, so their copy stays large (20px bold and up). */
+  --quiz-track: #b5b0b0;
+  --quiz-wrong: #f16000;
+  --quiz-panel-foreground: #ffffff;
   /* Flashcard buttons sampled from the reference; icon colors are darkened to reach 3:1. */
   --step-button: #f0c020;
   --step-button-edge: #c9a10a;

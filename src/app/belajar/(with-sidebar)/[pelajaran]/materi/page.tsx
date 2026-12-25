@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { getMateri, LESSON_SLUGS_WITH_MATERI } from "@/app/belajar/aksara";
+import {
+  getMateriSet,
+  getUnlockedAksaraCount,
+  LESSON_SLUGS_WITH_MATERI,
+  type MateriSet,
+} from "@/app/belajar/aksara";
+import { SAMPLE_PROGRESS } from "@/app/belajar/learner-progress";
 import { getLesson } from "@/app/belajar/lessons";
 
 import { AksaraCard } from "./_components/aksara-card";
@@ -12,6 +18,12 @@ type MateriParams = PageProps<"/belajar/[pelajaran]/materi">["params"];
 
 // The widest grid has four columns.
 const FIRST_ROW_SIZE = 4;
+
+const GRID_COLUMNS: Record<MateriSet["cardSize"], string> = {
+  compact: "grid-cols-3 lg:grid-cols-4",
+  // Large cards hold a name, a mark and a sound, too much for three columns on a phone.
+  large: "grid-cols-2 sm:grid-cols-3",
+};
 
 export function generateStaticParams() {
   return LESSON_SLUGS_WITH_MATERI.map((pelajaran) => ({ pelajaran }));
@@ -42,16 +54,31 @@ export default function MateriPage({ params }: PageProps<"/belajar/[pelajaran]/m
 async function LessonMateri({ params }: { params: MateriParams }) {
   const { pelajaran } = await params;
   const lesson = getLesson(pelajaran);
-  const materi = getMateri(pelajaran);
+  const materi = getMateriSet(pelajaran);
   if (!lesson || !materi) notFound();
+
+  // TODO(backend): sample progress until accounts and storage exist.
+  const unlockedCount = getUnlockedAksaraCount(
+    lesson.slug,
+    SAMPLE_PROGRESS.completedMateriPhases[lesson.slug] ?? 0,
+  );
 
   return (
     <>
       <h1 className="sr-only">Materi {lesson.title}</h1>
-      <ul className="mt-8 grid max-w-235 grid-cols-3 gap-3 sm:gap-5 md:mt-12 lg:grid-cols-4 xl:gap-9">
-        {materi.map((aksara, index) => (
+      <ul
+        className={`mt-8 grid max-w-235 gap-3 sm:gap-5 md:mt-12 xl:gap-9 ${GRID_COLUMNS[materi.cardSize]}`}
+      >
+        {materi.items.map((aksara, index) => (
           <li key={aksara.id}>
-            <AksaraCard aksara={aksara} lessonSlug={lesson.slug} eager={index < FIRST_ROW_SIZE} />
+            <AksaraCard
+              aksara={aksara}
+              lessonSlug={lesson.slug}
+              itemLabel={materi.itemLabel}
+              glyphScale={materi.glyphScale}
+              locked={index >= unlockedCount}
+              eager={index < FIRST_ROW_SIZE}
+            />
           </li>
         ))}
       </ul>
