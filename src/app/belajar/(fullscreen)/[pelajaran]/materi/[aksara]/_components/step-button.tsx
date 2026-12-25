@@ -3,7 +3,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 
-import type { Aksara } from "@/app/belajar/aksara";
+import type { MateriItem } from "@/app/belajar/aksara";
 
 type Direction = "previous" | "next";
 
@@ -31,7 +31,7 @@ export function StepButton({
 }: {
   direction: Direction;
   // Undefined at the end of the list, or when the neighbour is in a locked phase (`locked`).
-  target: Aksara | undefined;
+  target: MateriItem | undefined;
   locked?: boolean;
   lessonSlug: string;
   // Noun for one item: "Aksara", "Angka".

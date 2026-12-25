@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import type { Aksara } from "@/app/belajar/aksara";
+import type { MateriItem, Pengangge } from "@/app/belajar/aksara";
+import { PenganggeGlyph } from "@/components/pengangge-glyph";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 // Glyphs are exported at one shared scale, so each is sized by its own pixel width against
@@ -23,13 +24,19 @@ export function AksaraCard({
   locked = false,
   eager = false,
 }: {
-  aksara: Aksara;
+  aksara: MateriItem;
   lessonSlug: string;
   itemLabel: string;
   glyphScale: number;
   locked?: boolean;
   eager?: boolean;
 }) {
+  if (aksara.kind === "pengangge") {
+    return (
+      <PenganggeCard pengangge={aksara} lessonSlug={lessonSlug} itemLabel={itemLabel} eager={eager} />
+    );
+  }
+
   const { image } = aksara;
   const glyph = (
     <Image
@@ -80,6 +87,53 @@ export function AksaraCard({
         <span className="sr-only">{itemLabel} </span>
         {aksara.latin}
       </p>
+    </Link>
+  );
+}
+
+// Name on top, the mark against its consonant dots, and the vowel it gives, as in the reference.
+// Sized in cqw against the card, so the layout keeps its proportions at every card size.
+function PenganggeCard({
+  pengangge,
+  lessonSlug,
+  itemLabel,
+  eager,
+}: {
+  pengangge: Pengangge;
+  lessonSlug: string;
+  itemLabel: string;
+  eager: boolean;
+}) {
+  // The reference sets the two-word name smaller so it fits on one line.
+  const nameSize = pengangge.latin.length > 8 ? "text-[10cqw]" : "text-[14cqw]";
+
+  return (
+    <Link
+      href={`/belajar/${lessonSlug}/materi/${pengangge.id}`}
+      className="@container flex aspect-square w-full flex-col items-center rounded-2xl bg-aksara-tile pt-[6%] pb-[7%] transition hover:brightness-105 focus-visible:ring-4 focus-visible:ring-ring/60 focus-visible:outline-none motion-safe:active:translate-y-1 md:rounded-3xl"
+    >
+      <span className="sr-only">
+        {itemLabel} {pengangge.latin}, bunyi {pengangge.sound}
+      </span>
+      <span
+        aria-hidden="true"
+        className={`sticker-outline leading-none font-black whitespace-nowrap text-foreground ${nameSize}`}
+      >
+        {pengangge.latin}
+      </span>
+      <span className="flex min-h-0 w-full flex-1 items-end justify-center">
+        <PenganggeGlyph
+          pengangge={pengangge}
+          sizes="(min-width: 640px) 110px, 60px"
+          eager={eager}
+        />
+      </span>
+      <span
+        aria-hidden="true"
+        className="sticker-outline mt-[2cqw] text-[16cqw] leading-none font-black text-foreground"
+      >
+        {pengangge.sound}
+      </span>
     </Link>
   );
 }

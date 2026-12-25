@@ -1,4 +1,8 @@
-import { type Aksara, getMateri, getPhaseAksara } from "@/app/belajar/aksara";
+import { type Aksara, getMateri, getPhaseAksara, type MateriItem } from "@/app/belajar/aksara";
+
+function isGlyph(item: MateriItem): item is Aksara {
+  return item.kind === "glyph";
+}
 
 export type QuizQuestion = {
   id: string;
@@ -16,8 +20,9 @@ export async function getPhaseQuiz(
   lessonSlug: string,
   phase: number,
 ): Promise<QuizQuestion[] | undefined> {
-  const materi = getMateri(lessonSlug);
-  const phaseAksara = getPhaseAksara(lessonSlug, phase);
+  // Questions show the aksara's glyph, so only single-glyph items can be asked.
+  const materi = getMateri(lessonSlug)?.filter(isGlyph);
+  const phaseAksara = getPhaseAksara(lessonSlug, phase).filter(isGlyph);
   // A wrong option needs at least one other aksara in the lesson.
   if (!materi || materi.length < 2 || phaseAksara.length === 0) return undefined;
 

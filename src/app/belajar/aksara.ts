@@ -1,20 +1,30 @@
 export type SpeechLevel = "andap" | "madia" | "alus";
 
+export type GlyphImage = { src: string; width: number; height: number };
+
+// A single exported glyph: a letter or a numeral.
 export type Aksara = {
+  kind: "glyph";
   // Matches the image file name in the set's asset folder.
   id: string;
   latin: string;
-  image: { src: string; width: number; height: number };
+  image: GlyphImage;
   // Only for items that are words, such as numeral names; letters have no speech level.
   speechLevel?: SpeechLevel;
 };
 
 function aksara(id: string, latin: string, width: number, height: number): Aksara {
-  return { id, latin, image: { src: `/assets/aksara/${id}.png`, width, height } };
+  return { kind: "glyph", id, latin, image: { src: `/assets/aksara/${id}.png`, width, height } };
 }
 
 function angka(id: string, latin: string, width: number, height: number, speechLevel: SpeechLevel): Aksara {
-  return { id, latin, speechLevel, image: { src: `/assets/angka/${id}.png`, width, height } };
+  return {
+    kind: "glyph",
+    id,
+    latin,
+    speechLevel,
+    image: { src: `/assets/angka/${id}.png`, width, height },
+  };
 }
 
 // The 18 aksara wianjana in the traditional ha-na-ca-ra-ka reading order.
@@ -56,8 +66,80 @@ export const ANGKA: Aksara[] = [
   angka("dasa", "dasa", 645, 294, "andap"),
 ];
 
+// Where a vowel mark sits against the consonant, drawn as dots: above it (ulu, pepet), before it
+// (taleng), hanging below its end (suku), or on both sides (taleng-tedong).
+export type PenganggeLayout = "above" | "before" | "below" | "around";
+
+export type PenganggeMark = GlyphImage & {
+  // Design pixels per exported pixel on the 295px reference card. The icons were exported at
+  // different scales, so each carries its own to match the reference.
+  scale: number;
+};
+
+// A vowel mark (pengangge suara) shown against a placeholder consonant.
+export type Pengangge = {
+  kind: "pengangge";
+  id: string;
+  // The mark's name, used as its label like an aksara's latin reading.
+  latin: string;
+  // The vowel the mark gives the consonant.
+  sound: string;
+  layout: PenganggeLayout;
+  // In reading order; taleng-tedong is built from two marks.
+  marks: PenganggeMark[];
+};
+
+export type MateriItem = Aksara | Pengangge;
+
+function suaraMark(id: string, width: number, height: number, scale: number): PenganggeMark {
+  return { src: `/assets/suara/${id}.png`, width, height, scale };
+}
+
+// The icons already carry their white outline, unlike the aksara exports.
+export const PENGANGGE_DOTS = suaraMark("titik-titik", 125, 34, 0.575);
+const TALENG = suaraMark("taleng", 153, 292, 0.47);
+
+// Names, sounds and order as in the reference design.
+// TODO(content-review): the design writes taleng's vowel as "e" and pepet's as "ē"; confirm the
+// romanization with a Balinese language reviewer. Marks are script, so they have no speech level.
+export const PENGANGGE_SUARA: Pengangge[] = [
+  {
+    kind: "pengangge",
+    id: "ulu",
+    latin: "ulu",
+    sound: "i",
+    layout: "above",
+    marks: [suaraMark("ulu", 149, 148, 0.5)],
+  },
+  { kind: "pengangge", id: "taleng", latin: "taleng", sound: "e", layout: "before", marks: [TALENG] },
+  {
+    kind: "pengangge",
+    id: "pepet",
+    latin: "pepet",
+    sound: "ē",
+    layout: "above",
+    marks: [suaraMark("pepet", 224, 145, 0.45)],
+  },
+  {
+    kind: "pengangge",
+    id: "suku",
+    latin: "suku",
+    sound: "u",
+    layout: "below",
+    marks: [suaraMark("suku", 98, 178, 0.4)],
+  },
+  {
+    kind: "pengangge",
+    id: "taleng-tedong",
+    latin: "taleng-tedong",
+    sound: "o",
+    layout: "around",
+    marks: [TALENG, suaraMark("tedong", 146, 178, 0.455)],
+  },
+];
+
 export type MateriSet = {
-  items: Aksara[];
+  items: MateriItem[];
   // Noun for one item in labels: "Aksara ha", "Angka sa".
   itemLabel: string;
   // Each set is exported at its own scale; this is the set's scale against the aksara exports,
@@ -65,6 +147,8 @@ export type MateriSet = {
   glyphScale: number;
   // Phased materi opens six items at a time, each phase ending in a quiz; unphased is all open.
   phased: boolean;
+  // Compact cards fill a 3/4-column grid; large cards, with more inside, a 2/3-column one.
+  cardSize: "compact" | "large";
 };
 
 // Only lessons with study material get a /belajar/<slug>/materi page.
@@ -74,6 +158,7 @@ const MATERI_BY_LESSON: Partial<Record<string, MateriSet>> = {
     itemLabel: "Aksara",
     glyphScale: 1,
     phased: true,
+    cardSize: "compact",
   },
   // TODO(flow): the angka study flow is not settled, so every card is open and there is no quiz.
   angka: {
@@ -82,6 +167,16 @@ const MATERI_BY_LESSON: Partial<Record<string, MateriSet>> = {
     // In the reference, "dasa" (645px wide) fills about 78% of a card that "ha" (240px) fills 80% of.
     glyphScale: 830 / 300,
     phased: false,
+    cardSize: "compact",
+  },
+  // TODO(flow): as for angka, every card is open and there is no quiz yet.
+  "pengangge-suara": {
+    items: PENGANGGE_SUARA,
+    itemLabel: "Pengangge",
+    // Marks carry their own scale (PenganggeMark.scale).
+    glyphScale: 1,
+    phased: false,
+    cardSize: "large",
   },
 };
 
@@ -91,7 +186,7 @@ export function getMateriSet(lessonSlug: string): MateriSet | undefined {
   return MATERI_BY_LESSON[lessonSlug];
 }
 
-export function getMateri(lessonSlug: string): Aksara[] | undefined {
+export function getMateri(lessonSlug: string): MateriItem[] | undefined {
   return getMateriSet(lessonSlug)?.items;
 }
 
@@ -114,13 +209,13 @@ export function getMateriPhaseCount(lessonSlug: string): number {
 }
 
 // `phase` is 1-based; an empty list means the lesson or phase does not exist.
-export function getPhaseAksara(lessonSlug: string, phase: number): Aksara[] {
+export function getPhaseAksara(lessonSlug: string, phase: number): MateriItem[] {
   const start = (phase - 1) * MATERI_PHASE_SIZE;
   return (getMateri(lessonSlug) ?? []).slice(start, start + MATERI_PHASE_SIZE);
 }
 
 export type AksaraDetail = {
-  aksara: Aksara;
+  aksara: MateriItem;
   // 1-based, for "Aksara 1 dari 18".
   position: number;
   total: number;
@@ -130,9 +225,9 @@ export type AksaraDetail = {
   isLastInPhase: boolean;
   // True when the aksara sits in a phase the learner has not unlocked yet.
   locked: boolean;
-  previous: Aksara | undefined;
+  previous: MateriItem | undefined;
   // Undefined at the end of the list and at the edge of the unlocked phases.
-  next: Aksara | undefined;
+  next: MateriItem | undefined;
   nextLocked: boolean;
 };
 

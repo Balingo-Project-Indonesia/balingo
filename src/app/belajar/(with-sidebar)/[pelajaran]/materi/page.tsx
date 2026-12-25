@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { getMateriSet, getUnlockedAksaraCount, LESSON_SLUGS_WITH_MATERI } from "@/app/belajar/aksara";
+import {
+  getMateriSet,
+  getUnlockedAksaraCount,
+  LESSON_SLUGS_WITH_MATERI,
+  type MateriSet,
+} from "@/app/belajar/aksara";
 import { SAMPLE_PROGRESS } from "@/app/belajar/learner-progress";
 import { getLesson } from "@/app/belajar/lessons";
 
@@ -13,6 +18,12 @@ type MateriParams = PageProps<"/belajar/[pelajaran]/materi">["params"];
 
 // The widest grid has four columns.
 const FIRST_ROW_SIZE = 4;
+
+const GRID_COLUMNS: Record<MateriSet["cardSize"], string> = {
+  compact: "grid-cols-3 lg:grid-cols-4",
+  // Large cards hold a name, a mark and a sound, too much for three columns on a phone.
+  large: "grid-cols-2 sm:grid-cols-3",
+};
 
 export function generateStaticParams() {
   return LESSON_SLUGS_WITH_MATERI.map((pelajaran) => ({ pelajaran }));
@@ -55,7 +66,9 @@ async function LessonMateri({ params }: { params: MateriParams }) {
   return (
     <>
       <h1 className="sr-only">Materi {lesson.title}</h1>
-      <ul className="mt-8 grid max-w-235 grid-cols-3 gap-3 sm:gap-5 md:mt-12 lg:grid-cols-4 xl:gap-9">
+      <ul
+        className={`mt-8 grid max-w-235 gap-3 sm:gap-5 md:mt-12 xl:gap-9 ${GRID_COLUMNS[materi.cardSize]}`}
+      >
         {materi.items.map((aksara, index) => (
           <li key={aksara.id}>
             <AksaraCard
