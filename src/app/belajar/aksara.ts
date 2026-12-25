@@ -1,12 +1,20 @@
+export type SpeechLevel = "andap" | "madia" | "alus";
+
 export type Aksara = {
-  // Matches the image file name in /assets/aksara.
+  // Matches the image file name in the set's asset folder.
   id: string;
   latin: string;
   image: { src: string; width: number; height: number };
+  // Only for items that are words, such as numeral names; letters have no speech level.
+  speechLevel?: SpeechLevel;
 };
 
 function aksara(id: string, latin: string, width: number, height: number): Aksara {
   return { id, latin, image: { src: `/assets/aksara/${id}.png`, width, height } };
+}
+
+function angka(id: string, latin: string, width: number, height: number, speechLevel: SpeechLevel): Aksara {
+  return { id, latin, speechLevel, image: { src: `/assets/angka/${id}.png`, width, height } };
 }
 
 // The 18 aksara wianjana in the traditional ha-na-ca-ra-ka reading order.
@@ -32,29 +40,77 @@ export const AKSARA_WIANJANA: Aksara[] = [
   aksara("nya", "nya", 267, 103),
 ];
 
+// Balinese numerals 1 to 10, with the names shown in the reference design.
+// TODO(content-review): names and their speech level still need a Balinese language reviewer.
+// "nem" is the design's label for six; its glyph file is named nenem.
+export const ANGKA: Aksara[] = [
+  angka("sa", "sa", 543, 349, "andap"),
+  angka("dua", "dua", 260, 405, "andap"),
+  angka("telu", "telu", 276, 397, "andap"),
+  angka("papat", "papat", 255, 378, "andap"),
+  angka("lima", "lima", 172, 393, "andap"),
+  angka("nenem", "nem", 320, 301, "andap"),
+  angka("pitu", "pitu", 410, 313, "andap"),
+  angka("kutus", "kutus", 344, 339, "andap"),
+  angka("sia", "sia", 392, 354, "andap"),
+  angka("dasa", "dasa", 645, 294, "andap"),
+];
+
+export type MateriSet = {
+  items: Aksara[];
+  // Noun for one item in labels: "Aksara ha", "Angka sa".
+  itemLabel: string;
+  // Each set is exported at its own scale; this is the set's scale against the aksara exports,
+  // so cards draw every set's strokes at the same weight.
+  glyphScale: number;
+  // Phased materi opens six items at a time, each phase ending in a quiz; unphased is all open.
+  phased: boolean;
+};
+
 // Only lessons with study material get a /belajar/<slug>/materi page.
-const MATERI_BY_LESSON: Partial<Record<string, Aksara[]>> = {
-  "aksara-wianjana": AKSARA_WIANJANA,
+const MATERI_BY_LESSON: Partial<Record<string, MateriSet>> = {
+  "aksara-wianjana": {
+    items: AKSARA_WIANJANA,
+    itemLabel: "Aksara",
+    glyphScale: 1,
+    phased: true,
+  },
+  // TODO(flow): the angka study flow is not settled, so every card is open and there is no quiz.
+  angka: {
+    items: ANGKA,
+    itemLabel: "Angka",
+    // In the reference, "dasa" (645px wide) fills about 78% of a card that "ha" (240px) fills 80% of.
+    glyphScale: 830 / 300,
+    phased: false,
+  },
 };
 
 export const LESSON_SLUGS_WITH_MATERI = Object.keys(MATERI_BY_LESSON);
 
-export function getMateri(lessonSlug: string): Aksara[] | undefined {
+export function getMateriSet(lessonSlug: string): MateriSet | undefined {
   return MATERI_BY_LESSON[lessonSlug];
+}
+
+export function getMateri(lessonSlug: string): Aksara[] | undefined {
+  return getMateriSet(lessonSlug)?.items;
 }
 
 // Materi is studied in phases; each phase ends with an exercise that unlocks the next one.
 const MATERI_PHASE_SIZE = 6;
 
 // Finished phases and the first unfinished one are open, matching the level path's rule,
-// so the open aksara are always a prefix of the list.
+// so the open aksara are always a prefix of the list. Unphased materi is open in full.
 export function getUnlockedAksaraCount(lessonSlug: string, completedPhases: number): number {
-  const total = getMateri(lessonSlug)?.length ?? 0;
-  return Math.min((completedPhases + 1) * MATERI_PHASE_SIZE, total);
+  const set = getMateriSet(lessonSlug);
+  if (!set) return 0;
+  if (!set.phased) return set.items.length;
+  return Math.min((completedPhases + 1) * MATERI_PHASE_SIZE, set.items.length);
 }
 
+// Unphased materi has no phases, and so no phase quizzes.
 export function getMateriPhaseCount(lessonSlug: string): number {
-  return Math.ceil((getMateri(lessonSlug)?.length ?? 0) / MATERI_PHASE_SIZE);
+  const set = getMateriSet(lessonSlug);
+  return set?.phased ? Math.ceil(set.items.length / MATERI_PHASE_SIZE) : 0;
 }
 
 // `phase` is 1-based; an empty list means the lesson or phase does not exist.
@@ -68,7 +124,8 @@ export type AksaraDetail = {
   // 1-based, for "Aksara 1 dari 18".
   position: number;
   total: number;
-  // 1-based phase the aksara belongs to; its last aksara leads on to that phase's exercise.
+  // 1-based phase the aksara belongs to; in phased materi its last aksara leads on to that
+  // phase's exercise. Always false for unphased materi.
   phase: number;
   isLastInPhase: boolean;
   // True when the aksara sits in a phase the learner has not unlocked yet.
@@ -85,8 +142,9 @@ export function getAksaraDetail(
   aksaraId: string,
   completedPhases: number,
 ): AksaraDetail | undefined {
-  const materi = getMateri(lessonSlug);
-  if (!materi) return undefined;
+  const set = getMateriSet(lessonSlug);
+  if (!set) return undefined;
+  const materi = set.items;
 
   const index = materi.findIndex((item) => item.id === aksaraId);
   if (index === -1) return undefined;
@@ -99,7 +157,8 @@ export function getAksaraDetail(
     position: index + 1,
     total: materi.length,
     phase: Math.floor(index / MATERI_PHASE_SIZE) + 1,
-    isLastInPhase: (index + 1) % MATERI_PHASE_SIZE === 0 || index === materi.length - 1,
+    isLastInPhase:
+      set.phased && ((index + 1) % MATERI_PHASE_SIZE === 0 || index === materi.length - 1),
     locked: index >= unlockedCount,
     previous: materi[index - 1],
     next: nextIndex < unlockedCount ? materi[nextIndex] : undefined,
