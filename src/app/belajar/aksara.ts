@@ -53,11 +53,24 @@ export function getUnlockedAksaraCount(lessonSlug: string, completedPhases: numb
   return Math.min((completedPhases + 1) * MATERI_PHASE_SIZE, total);
 }
 
+export function getMateriPhaseCount(lessonSlug: string): number {
+  return Math.ceil((getMateri(lessonSlug)?.length ?? 0) / MATERI_PHASE_SIZE);
+}
+
+// `phase` is 1-based; an empty list means the lesson or phase does not exist.
+export function getPhaseAksara(lessonSlug: string, phase: number): Aksara[] {
+  const start = (phase - 1) * MATERI_PHASE_SIZE;
+  return (getMateri(lessonSlug) ?? []).slice(start, start + MATERI_PHASE_SIZE);
+}
+
 export type AksaraDetail = {
   aksara: Aksara;
   // 1-based, for "Aksara 1 dari 18".
   position: number;
   total: number;
+  // 1-based phase the aksara belongs to; its last aksara leads on to that phase's exercise.
+  phase: number;
+  isLastInPhase: boolean;
   // True when the aksara sits in a phase the learner has not unlocked yet.
   locked: boolean;
   previous: Aksara | undefined;
@@ -85,6 +98,8 @@ export function getAksaraDetail(
     aksara: materi[index],
     position: index + 1,
     total: materi.length,
+    phase: Math.floor(index / MATERI_PHASE_SIZE) + 1,
+    isLastInPhase: (index + 1) % MATERI_PHASE_SIZE === 0 || index === materi.length - 1,
     locked: index >= unlockedCount,
     previous: materi[index - 1],
     next: nextIndex < unlockedCount ? materi[nextIndex] : undefined,
