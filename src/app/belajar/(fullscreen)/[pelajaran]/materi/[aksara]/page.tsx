@@ -67,6 +67,13 @@ async function AksaraDetailContent({ params }: { params: AksaraParams }) {
   // A locked aksara is reachable only by typing its URL; send the learner back to the grid.
   if (detail.locked) redirect(`/belajar/${lesson.slug}/materi`);
 
+  // Within a phase, continue walks to the next aksara; the phase's last aksara leads to its exercise.
+  const { next } = detail;
+  const continueTo =
+    detail.isLastInPhase || !next
+      ? { href: `/belajar/${lesson.slug}/soal/${detail.phase}`, label: ` ke soal Fase ${detail.phase}` }
+      : { href: `/belajar/${lesson.slug}/materi/${next.id}`, label: ` ke aksara ${next.latin}` };
+
   return (
     <>
       <Link
@@ -89,15 +96,14 @@ async function AksaraDetailContent({ params }: { params: AksaraParams }) {
           lessonSlug={lesson.slug}
         />
       </div>
-      {/* TODO(routes): lead to the current phase's exercise once that page exists. */}
       <div className="flex md:justify-end">
         <Button
           asChild
           variant="cta"
           className="h-14 w-full rounded-xl text-lg md:w-auto md:px-10"
         >
-          <Link href={`/belajar/${lesson.slug}`}>
-            Selanjutnya<span className="sr-only"> ke level {lesson.title}</span>
+          <Link href={continueTo.href}>
+            Selanjutnya<span className="sr-only">{continueTo.label}</span>
           </Link>
         </Button>
       </div>
