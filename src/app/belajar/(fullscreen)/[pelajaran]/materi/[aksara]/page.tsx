@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import {
@@ -9,12 +9,18 @@ import {
   getMateri,
   LESSON_SLUGS_WITH_MATERI,
 } from "@/app/belajar/aksara";
+import { SAMPLE_PROGRESS } from "@/app/belajar/learner-progress";
 import { getLesson } from "@/app/belajar/lessons";
 import { Button } from "@/components/ui/button";
 
 import { AksaraFlashcard } from "./_components/aksara-flashcard";
 
 type AksaraParams = PageProps<"/belajar/[pelajaran]/materi/[aksara]">["params"];
+
+// TODO(backend): sample progress until accounts and storage exist.
+function getCompletedPhases(lessonSlug: string): number {
+  return SAMPLE_PROGRESS.completedMateriPhases[lessonSlug] ?? 0;
+}
 
 export function generateStaticParams() {
   return LESSON_SLUGS_WITH_MATERI.flatMap((pelajaran) =>
@@ -30,7 +36,7 @@ export async function generateMetadata({
 }: PageProps<"/belajar/[pelajaran]/materi/[aksara]">): Promise<Metadata> {
   const { pelajaran, aksara } = await params;
   const lesson = getLesson(pelajaran);
-  const detail = getAksaraDetail(pelajaran, aksara);
+  const detail = getAksaraDetail(pelajaran, aksara, getCompletedPhases(pelajaran));
 
   return {
     title:
@@ -56,8 +62,10 @@ export default function AksaraPage({
 async function AksaraDetailContent({ params }: { params: AksaraParams }) {
   const { pelajaran, aksara } = await params;
   const lesson = getLesson(pelajaran);
-  const detail = getAksaraDetail(pelajaran, aksara);
+  const detail = getAksaraDetail(pelajaran, aksara, getCompletedPhases(pelajaran));
   if (!lesson || !detail) notFound();
+  // A locked aksara is reachable only by typing its URL; send the learner back to the grid.
+  if (detail.locked) redirect(`/belajar/${lesson.slug}/materi`);
 
   return (
     <>
@@ -77,9 +85,11 @@ async function AksaraDetailContent({ params }: { params: AksaraParams }) {
           aksara={detail.aksara}
           previous={detail.previous}
           next={detail.next}
+          nextLocked={detail.nextLocked}
           lessonSlug={lesson.slug}
         />
       </div>
+      {/* TODO(routes): lead to the current phase's exercise once that page exists. */}
       <div className="flex md:justify-end">
         <Button
           asChild

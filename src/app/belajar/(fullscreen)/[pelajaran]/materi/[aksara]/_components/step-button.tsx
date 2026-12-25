@@ -28,10 +28,13 @@ let pendingFocus: Direction | null = null;
 export function StepButton({
   direction,
   target,
+  locked = false,
   lessonSlug,
 }: {
   direction: Direction;
+  // Undefined at the end of the list, or when the neighbour is in a locked phase (`locked`).
   target: Aksara | undefined;
+  locked?: boolean;
   lessonSlug: string;
 }) {
   const Icon = direction === "previous" ? ChevronLeft : ChevronRight;
@@ -52,7 +55,7 @@ export function StepButton({
         ref={restoreFocus}
         type="button"
         aria-disabled="true"
-        aria-label={COPY[direction].none}
+        aria-label={locked ? `${COPY[direction].target} masih terkunci` : COPY[direction].none}
         className={`${SHAPE_CLASS} ${DISABLED_CLASS}`}
       >
         {icon}

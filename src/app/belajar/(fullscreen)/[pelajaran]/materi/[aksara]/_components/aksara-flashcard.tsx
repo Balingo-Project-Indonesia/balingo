@@ -13,11 +13,13 @@ export function AksaraFlashcard({
   aksara,
   previous,
   next,
+  nextLocked,
   lessonSlug,
 }: {
   aksara: Aksara;
   previous: Aksara | undefined;
   next: Aksara | undefined;
+  nextLocked: boolean;
   lessonSlug: string;
 }) {
   const { image } = aksara;
@@ -50,7 +52,7 @@ export function AksaraFlashcard({
         <StepButton direction="previous" target={previous} lessonSlug={lessonSlug} />
       </div>
       <div className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2">
-        <StepButton direction="next" target={next} lessonSlug={lessonSlug} />
+        <StepButton direction="next" target={next} locked={nextLocked} lessonSlug={lessonSlug} />
       </div>
     </div>
   );

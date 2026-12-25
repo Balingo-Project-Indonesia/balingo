@@ -6,6 +6,8 @@ export type LearnerProgress = {
   dailyXpGoal: number;
   // Completed levels per lesson slug; a missing slug means no level is done yet.
   completedLevels: Partial<Record<string, number>>;
+  // Materi phases whose exercise is done, per lesson slug; a missing slug means only phase 1 is open.
+  completedMateriPhases: Partial<Record<string, number>>;
 };
 
 // TODO(backend): sample values from the reference design until accounts and storage exist.
@@ -17,6 +19,7 @@ export const SAMPLE_PROGRESS: LearnerProgress = {
   dailyXp: 0,
   dailyXpGoal: 50,
   completedLevels: {},
+  completedMateriPhases: {},
 };
 
 export type LevelStatus = "selesai" | "terbuka" | "terkunci";

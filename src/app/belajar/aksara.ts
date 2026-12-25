@@ -43,28 +43,51 @@ export function getMateri(lessonSlug: string): Aksara[] | undefined {
   return MATERI_BY_LESSON[lessonSlug];
 }
 
+// Materi is studied in phases; each phase ends with an exercise that unlocks the next one.
+const MATERI_PHASE_SIZE = 6;
+
+// Finished phases and the first unfinished one are open, matching the level path's rule,
+// so the open aksara are always a prefix of the list.
+export function getUnlockedAksaraCount(lessonSlug: string, completedPhases: number): number {
+  const total = getMateri(lessonSlug)?.length ?? 0;
+  return Math.min((completedPhases + 1) * MATERI_PHASE_SIZE, total);
+}
+
 export type AksaraDetail = {
   aksara: Aksara;
   // 1-based, for "Aksara 1 dari 18".
   position: number;
   total: number;
+  // True when the aksara sits in a phase the learner has not unlocked yet.
+  locked: boolean;
   previous: Aksara | undefined;
+  // Undefined at the end of the list and at the edge of the unlocked phases.
   next: Aksara | undefined;
+  nextLocked: boolean;
 };
 
 // Neighbours stop at the ends of the list instead of wrapping around.
-export function getAksaraDetail(lessonSlug: string, aksaraId: string): AksaraDetail | undefined {
+export function getAksaraDetail(
+  lessonSlug: string,
+  aksaraId: string,
+  completedPhases: number,
+): AksaraDetail | undefined {
   const materi = getMateri(lessonSlug);
   if (!materi) return undefined;
 
   const index = materi.findIndex((item) => item.id === aksaraId);
   if (index === -1) return undefined;
 
+  const unlockedCount = getUnlockedAksaraCount(lessonSlug, completedPhases);
+  const nextIndex = index + 1;
+
   return {
     aksara: materi[index],
     position: index + 1,
     total: materi.length,
+    locked: index >= unlockedCount,
     previous: materi[index - 1],
-    next: materi[index + 1],
+    next: nextIndex < unlockedCount ? materi[nextIndex] : undefined,
+    nextLocked: nextIndex < materi.length && nextIndex >= unlockedCount,
   };
 }
