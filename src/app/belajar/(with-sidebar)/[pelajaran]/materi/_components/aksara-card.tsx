@@ -14,14 +14,19 @@ const LATIN_CLASS =
   "sticker-outline mt-1 text-lg leading-none font-black text-foreground sm:text-2xl xl:text-3xl";
 
 // `eager` is for cards in the first row, whose glyph is the page's LCP element.
+// `glyphScale` is the set's export scale against the aksara exports (see MateriSet).
 export function AksaraCard({
   aksara,
   lessonSlug,
+  itemLabel,
+  glyphScale,
   locked = false,
   eager = false,
 }: {
   aksara: Aksara;
   lessonSlug: string;
+  itemLabel: string;
+  glyphScale: number;
   locked?: boolean;
   eager?: boolean;
 }) {
@@ -35,7 +40,7 @@ export function AksaraCard({
       loading={eager ? "eager" : "lazy"}
       sizes="(min-width: 1280px) 190px, (min-width: 640px) 20vw, 30vw"
       className="sticker-outline h-auto"
-      style={{ width: `${(image.width / GLYPH_SCALE_PX) * 100}%` }}
+      style={{ width: `${(image.width / (GLYPH_SCALE_PX * glyphScale)) * 100}%` }}
     />
   );
 
@@ -48,7 +53,7 @@ export function AksaraCard({
           <button type="button" className={`cursor-not-allowed bg-aksara-tile-locked ${TILE_CLASS}`}>
             {glyph}
             <span className={LATIN_CLASS}>
-              <span className="sr-only">Aksara </span>
+              <span className="sr-only">{itemLabel} </span>
               {aksara.latin}
               <span className="sr-only">, terkunci</span>
             </span>
@@ -58,8 +63,8 @@ export function AksaraCard({
           side="top"
           className="w-auto max-w-64 bg-foreground px-3 py-2 text-center font-semibold text-background ring-0 motion-reduce:animate-none"
         >
-          Aksara ini masih terkunci. Pelajari dulu semua aksara yang terbuka dan selesaikan
-          latihannya.
+          {itemLabel} ini masih terkunci. Pelajari dulu semua {itemLabel.toLowerCase()} yang terbuka
+          dan selesaikan latihannya.
         </PopoverContent>
       </Popover>
     );
@@ -72,7 +77,7 @@ export function AksaraCard({
     >
       {glyph}
       <p className={LATIN_CLASS}>
-        <span className="sr-only">Aksara </span>
+        <span className="sr-only">{itemLabel} </span>
         {aksara.latin}
       </p>
     </Link>

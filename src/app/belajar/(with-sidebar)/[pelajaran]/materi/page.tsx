@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { getMateri, getUnlockedAksaraCount, LESSON_SLUGS_WITH_MATERI } from "@/app/belajar/aksara";
+import { getMateriSet, getUnlockedAksaraCount, LESSON_SLUGS_WITH_MATERI } from "@/app/belajar/aksara";
 import { SAMPLE_PROGRESS } from "@/app/belajar/learner-progress";
 import { getLesson } from "@/app/belajar/lessons";
 
@@ -43,7 +43,7 @@ export default function MateriPage({ params }: PageProps<"/belajar/[pelajaran]/m
 async function LessonMateri({ params }: { params: MateriParams }) {
   const { pelajaran } = await params;
   const lesson = getLesson(pelajaran);
-  const materi = getMateri(pelajaran);
+  const materi = getMateriSet(pelajaran);
   if (!lesson || !materi) notFound();
 
   // TODO(backend): sample progress until accounts and storage exist.
@@ -56,11 +56,13 @@ async function LessonMateri({ params }: { params: MateriParams }) {
     <>
       <h1 className="sr-only">Materi {lesson.title}</h1>
       <ul className="mt-8 grid max-w-235 grid-cols-3 gap-3 sm:gap-5 md:mt-12 lg:grid-cols-4 xl:gap-9">
-        {materi.map((aksara, index) => (
+        {materi.items.map((aksara, index) => (
           <li key={aksara.id}>
             <AksaraCard
               aksara={aksara}
               lessonSlug={lesson.slug}
+              itemLabel={materi.itemLabel}
+              glyphScale={materi.glyphScale}
               locked={index >= unlockedCount}
               eager={index < FIRST_ROW_SIZE}
             />

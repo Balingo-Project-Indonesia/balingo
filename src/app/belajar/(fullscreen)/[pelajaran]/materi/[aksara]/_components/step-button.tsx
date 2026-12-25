@@ -7,10 +7,7 @@ import type { Aksara } from "@/app/belajar/aksara";
 
 type Direction = "previous" | "next";
 
-const COPY: Record<Direction, { target: string; none: string }> = {
-  previous: { target: "Aksara sebelumnya", none: "Tidak ada aksara sebelumnya" },
-  next: { target: "Aksara berikutnya", none: "Tidak ada aksara berikutnya" },
-};
+const DIRECTION_WORD: Record<Direction, string> = { previous: "sebelumnya", next: "berikutnya" };
 
 // Sized against the card's container width, so the coins shrink with the card on short screens.
 const SHAPE_CLASS =
@@ -30,14 +27,18 @@ export function StepButton({
   target,
   locked = false,
   lessonSlug,
+  itemLabel,
 }: {
   direction: Direction;
   // Undefined at the end of the list, or when the neighbour is in a locked phase (`locked`).
   target: Aksara | undefined;
   locked?: boolean;
   lessonSlug: string;
+  // Noun for one item: "Aksara", "Angka".
+  itemLabel: string;
 }) {
   const Icon = direction === "previous" ? ChevronLeft : ChevronRight;
+  const targetLabel = `${itemLabel} ${DIRECTION_WORD[direction]}`;
   const icon = <Icon aria-hidden="true" strokeWidth={3.5} className="size-1/2" />;
 
   function restoreFocus(node: HTMLElement | null) {
@@ -55,7 +56,11 @@ export function StepButton({
         ref={restoreFocus}
         type="button"
         aria-disabled="true"
-        aria-label={locked ? `${COPY[direction].target} masih terkunci` : COPY[direction].none}
+        aria-label={
+          locked
+            ? `${targetLabel} masih terkunci`
+            : `Tidak ada ${targetLabel.toLowerCase()}`
+        }
         className={`${SHAPE_CLASS} ${DISABLED_CLASS}`}
       >
         {icon}
@@ -67,7 +72,7 @@ export function StepButton({
     <Link
       ref={restoreFocus}
       href={`/belajar/${lessonSlug}/materi/${target.id}`}
-      aria-label={`${COPY[direction].target}: ${target.latin}`}
+      aria-label={`${targetLabel}: ${target.latin}`}
       onClick={() => {
         pendingFocus = direction;
       }}

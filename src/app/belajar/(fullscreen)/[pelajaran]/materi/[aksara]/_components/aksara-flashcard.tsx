@@ -7,6 +7,7 @@ import { StepButton } from "./step-button";
 
 // Same idea as the grid tile: glyph width follows its own pixel width against one reference,
 // so stroke weights match across letters. 390 puts "ha" at the reference's ~61% of the card.
+// `glyphScale` is the set's export scale against the aksara exports (see MateriSet).
 const GLYPH_SCALE_PX = 390;
 
 export function AksaraFlashcard({
@@ -15,12 +16,16 @@ export function AksaraFlashcard({
   next,
   nextLocked,
   lessonSlug,
+  itemLabel,
+  glyphScale,
 }: {
   aksara: Aksara;
   previous: Aksara | undefined;
   next: Aksara | undefined;
   nextLocked: boolean;
   lessonSlug: string;
+  itemLabel: string;
+  glyphScale: number;
 }) {
   const { image } = aksara;
 
@@ -38,7 +43,7 @@ export function AksaraFlashcard({
           loading="eager"
           sizes="(min-width: 768px) 460px, 70vw"
           className="sticker-outline h-auto md:[--sticker-width:4px]"
-          style={{ width: `${(image.width / GLYPH_SCALE_PX) * 100}%` }}
+          style={{ width: `${(image.width / (GLYPH_SCALE_PX * glyphScale)) * 100}%` }}
         />
         <p className="sticker-outline text-[10cqw] leading-none font-black text-foreground md:[--sticker-width:4px]">
           {aksara.latin}
@@ -49,10 +54,21 @@ export function AksaraFlashcard({
       </div>
       {/* Half of each button hangs over the card edge; the page padding leaves room for it. */}
       <div className="absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2">
-        <StepButton direction="previous" target={previous} lessonSlug={lessonSlug} />
+        <StepButton
+            direction="previous"
+            target={previous}
+            lessonSlug={lessonSlug}
+            itemLabel={itemLabel}
+          />
       </div>
       <div className="absolute top-1/2 right-0 translate-x-1/2 -translate-y-1/2">
-        <StepButton direction="next" target={next} locked={nextLocked} lessonSlug={lessonSlug} />
+        <StepButton
+            direction="next"
+            target={next}
+            locked={nextLocked}
+            lessonSlug={lessonSlug}
+            itemLabel={itemLabel}
+          />
       </div>
     </div>
   );
